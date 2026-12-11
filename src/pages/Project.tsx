@@ -76,6 +76,12 @@ function Project() {
           </header>
 
           <div className="mt-20 max-w-4xl space-y-20">
+            {project.collaboration && (
+              <p className="max-w-3xl rounded-lg border border-border bg-surface px-5 py-4 text-sm leading-7 text-muted">
+                {project.collaboration}
+              </p>
+            )}
+
             <ProjectSection title="Overview">
               <p className="leading-8 text-muted">{project.overview}</p>
             </ProjectSection>
@@ -83,6 +89,12 @@ function Project() {
             <ProjectSection title="Technical Approach">
               <ProjectList items={project.approach} />
             </ProjectSection>
+
+            {project.researchNotes && (
+              <ProjectSection title="Research Findings">
+                <ProjectList items={project.researchNotes} />
+              </ProjectSection>
+            )}
 
             {project.results && (
               <ProjectSection title="Results">

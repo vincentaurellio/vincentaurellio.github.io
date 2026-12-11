@@ -11,6 +11,8 @@ export interface Project {
   approach: string[];
   results?: string[];
   lessons?: string[];
+  collaboration?: string;
+  researchNotes?: string[];
 }
 
 export const projects: Project[] = [
@@ -22,9 +24,10 @@ export const projects: Project[] = [
     description:
       "Building an end-to-end system that detects cards from video, extracts the sharpest crops, and identifies cards using CLIP embeddings and FAISS.",
     tags: ["Computer Vision", "YOLO", "CLIP", "FAISS"],
-    github: "https://github.com/Richardtok/TCGLOG",
     featured: true,
     status: "ongoing",
+    collaboration:
+      "Collaborative project: I lead the backend and computer-vision pipeline, while my teammate leads the frontend. The source repository is maintained privately by the project team.",
 
     overview:
       "This project aims to automate the process of recording cards pulled from Pokémon TCG packs. The system combines object detection, image processing, and visual retrieval to detect and identify individual cards.",
@@ -40,6 +43,52 @@ export const projects: Project[] = [
     lessons: [
       "Exploring how computer vision and image retrieval can be combined for fine-grained card recognition.",
       "Learning how to build an end-to-end pipeline connecting detection, tracking, image processing, and recognition.",
+    ],
+  },
+
+  {
+    slug: "ml-quant-research-platform",
+    title: "ML Quantitative Research Platform",
+    summary:
+      "A machine learning research pipeline exploring cross-sectional stock return prediction through feature engineering, model development, and quantitative evaluation.",
+    description:
+      "Developing an end-to-end quantitative research platform to investigate whether machine learning models can identify predictive signals in cross-sectional stock returns.",
+    tags: [
+      "Machine Learning",
+      "Quantitative Finance",
+      "Python",
+      "Scikit-learn",
+      "Pandas",
+    ],
+    github: "https://github.com/vincentaurellio/ml-quant-research-platform",
+    featured: true,
+    status: "ongoing",
+
+    overview:
+      "This project investigates the application of machine learning to cross-sectional stock return prediction. The platform implements a research pipeline covering financial data processing, feature engineering, model training, and statistical evaluation. Rather than focusing solely on prediction accuracy, it also examines the consistency and predictive information of model outputs across time.",
+
+    approach: [
+      "Developed a data processing pipeline to prepare historical financial data for model training and evaluation.",
+      "Engineered quantitative features including multi-period momentum, rolling volatility, relative volume, and cross-sectional momentum ranks.",
+      "Constructed a five-day forward relative return prediction target.",
+      "Implemented chronological training, validation, and test data splits to support time-aware model evaluation.",
+      "Developed baseline models using Ridge Regression and HistGradientBoostingRegressor.",
+      "Evaluated model performance using RMSE, MAE, Pearson Information Coefficient (IC), and Spearman IC.",
+      "Implemented research diagnostics to examine prediction quality and temporal consistency across evaluation periods."
+    ],
+
+    researchNotes: [
+      "HistGradientBoosting achieved a higher mean Pearson IC than Ridge Regression, suggesting stronger cross-sectional predictive association in the current validation experiments.",
+      "Neither model improved upon the zero-prediction baseline in RMSE or MAE, highlighting the difficulty of predicting short-horizon relative returns.",
+      "Evaluating both Pearson and Spearman IC provides complementary perspectives on the strength and ranking quality of model predictions.",
+      "Model performance varied across evaluation periods, reinforcing the importance of temporal stability rather than relying solely on aggregate metrics."
+    ],
+
+    lessons: [
+      "Explored the challenges of applying machine learning to noisy financial time series and cross-sectional prediction.",
+      "Gained practical experience in quantitative feature engineering, chronological validation, and statistical model evaluation.",
+      "Developed a better understanding of Information Coefficient as a measure of predictive signal quality.",
+      "Learned why predictive accuracy, cross-sectional correlation, and temporal consistency must be evaluated separately."
     ],
   },
 
